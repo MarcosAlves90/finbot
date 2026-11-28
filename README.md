@@ -9,6 +9,8 @@ Assistente educacional para aprender conceitos sobre investimentos no Brasil e c
 - **Aula 3:** memória persistente por sessão no MongoDB e prompts versionados no Langfuse.
 - **Aula 4:** agente com ferramentas para consultar indicadores do Banco Central, cotações de ações, FIIs e Tesouro Direto; o token da brapi.dev é opcional.
 
+- **Aula 5:** busca em documentos didáticos e dois PDFs da B3, com índice no MongoDB, ferramenta `buscar_documentos` e citações por nome de arquivo. O manual da B3 é de 2019 e serve ao exercício, não como regra atual de negociação.
+
 ## Requisitos
 
 - Python 3.12
@@ -58,6 +60,16 @@ Ferramentas de mercado (Aula 4; consulta APIs reais):
 python -m app.tools.mercado
 ```
 
+### Documentos da Aula 5
+
+Com o `MONGO_URL` e o `MONGO_BANCO` configurados no ambiente de desenvolvimento, rode:
+
+```bash
+python -m scripts.indexar
+```
+
+O padrão é `RAG_MODO=tfidf`. Reindexe quando os documentos mudarem. O comando recompõe apenas a coleção `chunks`, sem alterar conversas, perfis ou checkpoints. O Render não roda o indexador automaticamente. Confira se o índice está presente no banco que a API publicada realmente utiliza; se necessário, rode o mesmo comando apontando para esse banco, conforme o Passo 5 da Aula 5. Para comparar embeddings no computador, instale `fastembed` e reindexe com `RAG_MODO=embeddings`; no Render, mantenha TF-IDF.
+
 ## Testes
 
 ```bash
@@ -85,4 +97,4 @@ Este é um projeto educacional. A API não tem autenticação; as conversas são
 
 ## Materiais das aulas
 
-Os materiais das aulas 1–3 foram preservados como cópia integral e inalterada da pasta correspondente no ZIP original fornecido pela professora. A Aula 4 (`aulas/aula-04.md`) e suas imagens foram obtidas do repositório `profcintiapinho/chat_multiagente_inves`, no commit `4c2c2ce544b78151075cce4bb406704de4660e4f`. Não há materiais das aulas 5–7 no repositório consultado.
+Os materiais das aulas 1–3 foram preservados como cópia integral e inalterada da pasta correspondente no ZIP original fornecido pela professora. A Aula 4 (`aulas/aula-04.md`) e suas imagens foram obtidas do repositório `profcintiapinho/chat_multiagente_inves`, no commit `4c2c2ce544b78151075cce4bb406704de4660e4f`. A [Aula 5](aulas/aula-05.md) e suas sete imagens também foram preservadas sem alterações, do [commit da professora](https://github.com/profcintiapinho/chat_multiagente_inves/tree/d4b61612521097f4ed5ad9a110e11776c0e2c77e/aulas).
